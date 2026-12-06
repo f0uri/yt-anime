@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Anime — Premium</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <nav class="floating-nav glass" id="nav">
+    <div class="brand">✦ YT Anime <span class="badge">Premium</span></div>
+    <div class="nav-actions">
+      <input id="search" type="search" placeholder="ابحث عن أنمي..." aria-label="بحث" />
+      <button id="addBtn" class="btn glass-btn" type="button">+ إضافة فيديو</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero glass" id="hero">
+      <div>
+        <p class="eyebrow">مشاهدة بدون إعلانات</p>
+        <h1>أنمي مرخّص، بتجربة فاخرة</h1>
+        <p class="sub">حلقات من قنوات يوتيوب الرسمية، داخل واجهة زجاجية هادئة وبدون تشتيت.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">المكتبة</h2>
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty glass" hidden>لا توجد نتائج. أضف فيديو من زر "إضافة فيديو".</p>
+    </section>
+  </main>
+
+  <div id="player" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="player-card glass-strong floating">
+      <header>
+        <h3 id="playerTitle"></h3>
+        <button class="btn glass-btn" data-close type="button">✕</button>
+      </header>
+      <div class="frame-wrap">
+        <iframe id="frame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="addModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <form id="addForm" class="player-card glass-strong floating small">
+      <header><h3>إضافة فيديو يوتيوب</h3><button class="btn glass-btn" data-close type="button">✕</button></header>
+      <label>عنوان الحلقة<input name="title" required /></label>
+      <label>رابط يوتيوب<input name="url" type="url" required placeholder="https://www.youtube.com/watch?v=..." /></label>
+      <button class="btn primary" type="submit">حفظ</button>
+      <p id="addError" class="error" hidden></p>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
